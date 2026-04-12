@@ -16,9 +16,11 @@ export const profile = {
   linkedin: "https://www.linkedin.com/in/mohammad-shehab1/",
 
   aboutText:
-    "I'm a software engineering student and game developer with a strong interest in gameplay programming, systems design, and clean architecture. My work spans game development and backend software, where I focus on building       systems that are clear, scalable, and intentional.\n\n" +
-    "In game development, I enjoy designing and implementing core systems such as movement, combat, state machines, targeting, and progression. I'm particularly interested in how gameplay systems evolve over time and how early architectural decisions impact long-term development.\n\n" +
-    "Outside of games, I apply the same mindset to software engineering: writing maintainable code, thinking in systems, and improving designs through iteration. Every project is a step toward building stronger long-term work.",
+    "I'm a software engineering student focused on gameplay programming and systems design, with hands-on experience building player-centric systems in both Unity and Unreal Engine.\n\n" +
+    "My work centers around designing and implementing core gameplay systems such as movement, combat, state machines, targeting, and player controllers. I focus on building systems that are modular, scalable, and driven by clear architecture rather than ad-hoc logic.\n\n" +
+    "I've implemented custom player controllers, combat systems with combo chains and input timing, and state-driven architectures that separate movement, combat, and targeting into maintainable components.\n\n" +
+    "Beyond gameplay, I apply the same engineering principles to backend systems, working with ASP.NET Core, Entity Framework Core, and structured API design.\n\n" +
+    "I'm particularly interested in long-term system design — how early architectural decisions impact scalability, maintainability, and iteration speed over time.",
 };
 
 export type Profile = typeof profile;

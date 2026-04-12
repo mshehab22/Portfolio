@@ -6,7 +6,7 @@ import { Card, CardContent } from "@/components/ui/card";
 export default function Resume() {
   return (
     <Layout>
-      <div className="mx-auto max-w-6xl px-6 md:px-8 py-16 md:py-24">
+      <div className="mx-auto max-w-5xl px-6 md:px-8 py-10 md:py-16">
         <header className="mb-12">
           <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-4" data-testid="text-resume-title">
             Resume
@@ -16,25 +16,26 @@ export default function Resume() {
           </p>
         </header>
 
-        <Card className="max-w-md">
-          <CardContent className="p-8 text-center">
-            <div className="mb-6">
-              <div className="mx-auto w-16 h-16 rounded-full bg-muted flex items-center justify-center mb-4">
-                <FileText className="h-8 w-8 text-muted-foreground" />
+        <Card className="w-full">
+          <CardContent className="p-6 space-y-4">
+            <div className="w-full rounded-xl shadow-lg border">
+              <div className="space-y-6">
+                <img
+                  src="/Resume/resume.png"
+                  alt="Resume"
+                  className="w-full rounded-lg shadow"
+                />
               </div>
-              <p className="text-muted-foreground text-sm">
-                Resume PDF will be available here once uploaded.
-              </p>
             </div>
-            
-            <Button disabled className="w-full" data-testid="button-download-resume">
-              <Download className="mr-2 h-4 w-4" />
-              Download Resume
-            </Button>
 
-            <p className="mt-4 text-xs text-muted-foreground">
-              To add your resume, place a PDF file in the public folder and update this component.
-            </p>
+            {/* Download Button */}
+            <a href="/Resume/Mohammad_Shehab_Resume.pdf" download>
+              <Button className="w-full" data-testid="button-download-resume">
+                <Download className="mr-2 h-4 w-4" />
+                Download Resume
+              </Button>
+            </a>
+
           </CardContent>
         </Card>
       </div>
