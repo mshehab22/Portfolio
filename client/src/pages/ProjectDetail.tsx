@@ -71,6 +71,7 @@ export default function ProjectDetail() {
             </Tag>
             <StatusIndicator
               status={project.status}
+              period={project.period}
               data-testid="text-detail-status"
             />
           </div>
@@ -239,29 +240,6 @@ export default function ProjectDetail() {
             </div>
           )}
         </section>
-
-        {project.status === "In Progress" && project.currentFocus && project.currentFocus.length > 0 && (
-          <section className="mb-12">
-            <h2
-              className="text-2xl font-semibold text-foreground mb-6"
-              data-testid="text-section-current-focus"
-            >
-              Actively In Development
-            </h2>
-            <ul className="space-y-3">
-              {project.currentFocus.map((item, index) => (
-                <li
-                  key={index}
-                  className="flex items-start gap-3 text-muted-foreground"
-                  data-testid={`text-focus-${index}`}
-                >
-                  <span className="mt-2 h-1.5 w-1.5 rounded-full bg-foreground flex-shrink-0" />
-                  <span className="leading-relaxed">{item}</span>
-                </li>
-              ))}
-            </ul>
-          </section>
-        )}
 
         <section className="mb-12">
           <h2

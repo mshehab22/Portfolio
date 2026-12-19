@@ -3,7 +3,7 @@
 // =====================================================
 
 export type ProjectCategory = "Game" | "Software";
-export type ProjectStatus = "Ongoing" | "In Progress" | "Completed";
+export type ProjectStatus = "Prototype" | "Completed";
 
 export type MediaItem = 
 {
@@ -17,9 +17,20 @@ export type MediaItem =
 export interface Project 
 {
   slug: string;
+  /** Old slugs that should still open this project, so existing links keep working. */
+  previousSlugs?: string[];
   title: string;
   category: ProjectCategory;
   status: ProjectStatus;
+  /** Shown next to the status, e.g. "Jan 2025 – Jun 2025". Leave out when the dates are not confirmed. */
+  period?: string;
+  /**
+   * "featured" projects get a card. "brief" projects get a one-line mention
+   * in their section and keep their detail page.
+   */
+  display?: "featured" | "brief";
+  /** The one-line mention used when display is "brief". */
+  oneLiner?: string;
   shortPurpose: string;
   purpose: string;
   role: string;
@@ -37,25 +48,26 @@ export interface Project
   series?: string;
   featuredMedia?: MediaItem;
   media?: MediaItem[];
-  currentFocus?: string[];
 }
 
 export const projects: Project[] = 
 [
   {
-  slug: "legends-of-alden-3",
-  title: "Legends of Alden III",
+  slug: "legends-of-alden",
+  previousSlugs: ["legends-of-alden-3"],
+  title: "Legends of Alden",
   category: "Game",
-  status: "In Progress",
+  status: "Prototype",
+  period: "2026",
   series: "Legends of Alden",
   
   shortPurpose:
     "A third-person action combat prototype in Unreal Engine 5 focused on state-driven gameplay, animation-integrated combat, and scalable gameplay architecture.",
   
   purpose:
-    "Legends of Alden III is a third-person action combat project focused on building scalable gameplay systems and clean architecture in Unreal Engine 5.\n\n" +
+    "Legends of Alden is a third-person action combat prototype focused on building scalable gameplay systems and clean architecture in Unreal Engine 5.\n\n" +
     "The project emphasizes state-driven gameplay, reusable character systems, and deep integration between animation and gameplay logic.\n\n" +
-    "Rather than focusing on content, the goal is to build a strong technical foundation for combat systems, responsiveness, and long-term RPG scalability.",
+    "Rather than focusing on content, the goal was to build a strong technical foundation for combat systems, responsiveness, and RPG-scale architecture.",
   
   role:
     "I designed and implemented all core gameplay systems in C++, including player movement, combat mechanics, and interaction systems.\n\n" + 
@@ -82,35 +94,7 @@ export const projects: Project[] =
   links: 
   {
     github: "https://github.com/mshehab22/LegendsOfAlden3", 
-    demo: "", // add later
   },
-  featuredMedia: 
-  {
-    type: "image",
-    src: "https://placehold.co/1200x675/1a1a2e/ffffff/png?text=Legends+of+Alden+III",
-    alt: "Legends of Alden III gameplay",
-  }, 
-  media:
-  [
-    {
-      type: "image",
-      src: "https://placehold.co/800x450/2d2d44/ffffff/png?text=Combat+System",
-      alt: "Combat system",
-      caption: "State-driven combat system with animation integration",
-    },
-    {
-      type: "image",
-      src: "https://placehold.co/800x450/3d3d5c/ffffff/png?text=Motion+Warping",
-      alt: "Motion warping",
-      caption: "Motion warping aligning attacks dynamically with targets",
-    },
-    {
-      type: "image",
-      src: "https://placehold.co/800x450/4d4d6e/ffffff/png?text=Enemy+AI",
-      alt: "Enemy AI",
-      caption: "Enemy AI system integrated with shared combat base",
-    },
-  ],
   },
   {
   slug: "lion-king-2d",
@@ -118,6 +102,7 @@ export const projects: Project[] =
   thumbnailImage: "/projects/lion-king/lionkingposter.png",
   category: "Game",
   status: "Completed",
+  period: "Jan 2025 – Jun 2025",
   
   shortPurpose:
     "A 2D platformer inspired by The Lion King, focused on player movement, traversal mechanics, and a complete boss fight experience.",
@@ -183,21 +168,22 @@ export const projects: Project[] =
     title: "Legends of Alden I",
     thumbnailImage: "/projects/LOA1/AldenIdle.png",
     category: "Game",
-    status: "Ongoing",
+    status: "Prototype",
     series: "Legends of Alden",
+    display: "brief",
+    oneLiner:
+      "2D action prototype in Unity (C#). I led a team of four and built the player movement and sword combat.",
     
     shortPurpose:
-    "The first entry in the Legends of Alden trilogy. A narrative-driven RPG where I owned the player gameplay systems and served as team lead.",
+    "An earlier 2D prototype in the Legends of Alden series, where I owned the player gameplay systems and served as team lead.",
     
     purpose:
-      "Legends of Alden is a long-term action RPG project designed to explore player-centric gameplay systems and scalable architecture.\n\n" +
-      "The project emphasizes building strong foundations first — movement, combat, and state-driven behavior — before expanding content and scope in later iterations.\n\n" +
-      "This project is part of a long-term series and serves as a foundation for future refactoring, architectural improvements, and expanded gameplay systems.",
+      "Legends of Alden I is a 2D action RPG prototype built as a learning project to explore player-centric gameplay systems and architecture.\n\n" +
+      "The project focused on building strong foundations first: movement, combat, and state-driven behavior.",
 
     role:
       "I led a team of four developers and set up the project structure, task breakdown, and core gameplay systems.\n\n" +
-      "I personally implemented all player-side mechanics and foundational systems.\n\n" +
-      "This project is designed as a long-term codebase and will continue to evolve through refactoring and architectural improvements.",
+      "I personally implemented all player-side mechanics and foundational systems.",
 
     systemsBullets: 
     [
@@ -250,20 +236,23 @@ export const projects: Project[] =
     title: "Legends of Alden II",
     thumbnailImage: "/projects/LOA2/LOA2Poster.png",
     category: "Game",
-    status: "Ongoing",
+    status: "Prototype",
     series: "Legends of Alden",
+    display: "brief",
+    oneLiner:
+      "3D prototype in Unity (C#), built as a class team project. I built the player systems: movement, combat, lock-on targeting and the state machine.",
     shortPurpose:
-      "3D sequel prototype to Legends of Alden I focused on gameplay systems — combat flow, targeting, and a scalable player foundation.",
-    purpose: `Legends of Alden II is the second entry in the Legends of Alden series and my first deeper step into 3D.
+      "3D prototype focused on gameplay systems: combat flow, targeting, and a scalable player foundation.",
+    purpose: `Legends of Alden II was my first deeper step into 3D, built as a learning project.
 
-The goal of this project was to build a strong gameplay foundation first — player control, combat flow, targeting, and state-driven behavior — so the project can expand later without rewriting the core.
+The goal was to build a strong gameplay foundation first: player control, combat flow, targeting, and state-driven behavior, structured so mechanics could be added without rewriting the core.
 
-This is a systems-first prototype. I plan to return to it later, clean it up, and evolve it into a more complete game once the foundation is stable.`,
+This is a systems-first prototype.`,
     role: `I designed and implemented all player-side gameplay systems, including movement, combat, targeting, and state-driven behavior.
 
-    Other systems such as AI, UI, and environment design were developed separately and were not my responsibility.
+Other systems such as AI, UI, and environment design were developed separately and were not my responsibility.
 
-This project began as a team assignment for a game design class. Moving forward, I am continuing development independently with the intent of refining architecture and expanding gameplay.`,
+This project began as a team assignment for a game design class.`,
     systemsBullets: 
     [
       "3D locomotion system with 8-directional movement, jumping, and air control",
@@ -333,7 +322,7 @@ This project began as a team assignment for a game design class. Moving forward,
   status: "Completed",
 
   shortPurpose:
-    "A multi-role backend system that automates ABET accreditation workflows, replacing manual processes with a state-driven, role-secured platform.",
+    "A multi-role backend that automates ABET accreditation workflows for a university department. I wrote the entire backend by hand in ASP.NET Core.",
 
   purpose:
     "The ABET Accreditation Portal is a backend system designed to manage accreditation workflows for a university department.\n\n" +
@@ -341,9 +330,9 @@ This project began as a team assignment for a game design class. Moving forward,
     "The project focuses on workflow correctness, secure authorization, and scalable backend architecture using ASP.NET Core and Entity Framework Core.",
 
   role:
-    "Backend Developer in a 4-person team, responsible for core backend architecture, data modeling, and workflow logic.\n\n" +
-    "Designed and implemented RESTful APIs, role-based authorization, report lifecycle management, and database schema using EF Core.\n\n" +
-    "Ensured clean separation of concerns (Controllers → Services → Entities) and built reusable, maintainable backend systems.",
+    "Backend developer on a 4-person senior design team. I wrote the entire backend myself, by hand: architecture, data modeling, and workflow logic. I used AI only as a helper; no AI agent wrote this code.\n\n" +
+    "I designed and implemented the RESTful APIs, role-based authorization, report lifecycle management, and the database schema using EF Core.\n\n" +
+    "I kept a clean separation of concerns (Controllers → Services → Entities) so the backend stays reusable and maintainable.",
 
   systemsBullets: 
   [
@@ -363,42 +352,27 @@ This project began as a team assignment for a game design class. Moving forward,
   {
     github: "https://github.com/mshehab22/ABET_Portal", 
   },
-
-  featuredMedia: 
-  {
-    type: "image",
-    src: "https://placehold.co/1200x675/1a1a2e/ffffff/png?text=ABET+Portal",
-    alt: "ABET Accreditation Portal",
-  },
-
-  media: 
-  [
-    {
-      type: "image",
-      src: "https://placehold.co/800x450/2d2d44/ffffff/png?text=Dashboard",
-      alt: "Dashboard",
-      caption: "Multi-role dashboard for faculty, chairs, and evaluators",
-    },
-    {
-      type: "image",
-      src: "https://placehold.co/800x450/3d3d5c/ffffff/png?text=Workflow",
-      alt: "Workflow",
-      caption: "State-driven report lifecycle system",
-    },
-    {
-      type: "image",
-      src: "https://placehold.co/800x450/4d4d6e/ffffff/png?text=Reports",
-      alt: "Reports",
-      caption: "Report submission and evaluation system",
-    },
-  ],
 },
 ];
 
 export const getProjectBySlug = (slug: string): Project | undefined => {
-  return projects.find((p) => p.slug === slug);
+  return projects.find(
+    (p) => p.slug === slug || p.previousSlugs?.includes(slug),
+  );
 };
 
 export const getProjectsByCategory = (category: ProjectCategory): Project[] => {
   return projects.filter((p) => p.category === category);
 };
+
+/** Projects that get a full card. */
+export const getFeaturedProjects = (category: ProjectCategory): Project[] =>
+  getProjectsByCategory(category).filter((p) => p.display !== "brief");
+
+/** Projects that get a one-line mention only. */
+export const getBriefProjects = (category: ProjectCategory): Project[] =>
+  getProjectsByCategory(category).filter((p) => p.display === "brief");
+
+/** Games in development that are named but not shown yet. */
+export const inDevelopmentNote =
+  "In development at Shehab Interactive: Bad Boys, KAEL.";

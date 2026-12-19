@@ -13,6 +13,7 @@ const navLinks = [
 
 export function Navbar() {
   const [location] = useLocation();
+  const isActive = (href: string) => location === href || location.startsWith(`${href}/`);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
@@ -30,7 +31,7 @@ export function Navbar() {
               <Button
                 variant="ghost"
                 size="sm"
-                className={location === link.href ? "bg-muted" : ""}
+                className={isActive(link.href) ? "bg-muted" : ""}
                 data-testid={`link-${link.label.toLowerCase()}`}
               >
                 {link.label}
@@ -57,7 +58,7 @@ export function Navbar() {
               <Link key={link.href} href={link.href} data-testid={`nav-mobile-link-${link.label.toLowerCase()}`}>
                 <Button
                   variant="ghost"
-                  className={`w-full justify-start ${location === link.href ? "bg-muted" : ""}`}
+                  className={`w-full justify-start ${isActive(link.href) ? "bg-muted" : ""}`}
                   onClick={() => setMobileMenuOpen(false)}
                   data-testid={`link-mobile-${link.label.toLowerCase()}`}
                 >
